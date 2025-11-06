@@ -1,0 +1,83 @@
+{% load roles %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}RBAC Demo{% endblock %}</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gradient-to-br from-gray-50 to-gray-100 min-h-screen font-sans text-gray-800">
+  <!-- 🌐 NAVBAR -->
+  <nav class="bg-white shadow-md sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-6 py-3 flex items-center justify-between">
+      <a href="{% url 'core:home' %}" class="text-2xl font-bold text-indigo-600 tracking-wide hover:text-indigo-700 transition">
+        RBAC
+      </a>
+      <ul class="flex items-center gap-5 text-[15px] font-medium">
+        {% if user.is_authenticated %}
+          <li><a class="hover:text-indigo-600 transition" href="{% url 'core:home' %}">Home</a></li>
+
+          {% if user.is_superuser or user|in_group:'Admin' %}
+            <li><a class="hover:text-indigo-600 transition" href="{% url 'core:admin_dashboard' %}">Admin</a></li>
+            <li><a class="hover:text-indigo-600 transition" href="{% url 'accounts:assign_role' %}">Assign Roles</a></li>
+            <li><a class="hover:text-indigo-600 transition" href="{% url 'accounts:add_user' %}">Add User</a></li>
+          {% endif %}
+
+          {% if user|in_group:'Manager' or user.is_superuser %}
+            <li><a class="hover:text-indigo-600 transition" href="{% url 'core:manager_dashboard' %}">Manager</a></li>
+          {% endif %}
+
+          <li><a class="hover:text-indigo-600 transition" href="{% url 'core:projects' %}">Projects</a></li>
+
+          <li class="flex items-center gap-2 text-gray-700">
+            👋 <span class="font-semibold">{{ user.first_name|default:user.username }}</span>
+          </li>
+
+          <li>
+            <form method="post" action="{% url 'logout' %}" class="inline">{% csrf_token %}
+              <button class="px-4 py-1.5 rounded-lg bg-indigo-600 text-white hover:bg-indigo-700 transition">
+                Logout
+              </button>
+            </form>
+          </li>
+
+        {% else %}
+          <li>
+            <a class="px-4 py-1.5 rounded-lg bg-indigo-600 text-white hover:bg-indigo-700 transition" href="{% url 'login' %}">
+              Login
+            </a>
+          </li>
+          <li>
+            <a class="px-4 py-1.5 rounded-lg border border-indigo-600 text-indigo-600 hover:bg-indigo-50 transition" href="{% url 'accounts:signup' %}">
+              Sign up
+            </a>
+          </li>
+        {% endif %}
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ✅ MAIN CONTENT AREA -->
+  <main class="max-w-6xl mx-auto p-6 mt-6">
+    {% for message in messages %}
+      <div class="p-3 mb-4 rounded-lg bg-green-100 text-green-800 border border-green-300 shadow-sm animate-fade-in">
+        {{ message }}
+      </div>
+    {% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- ⚡ Small Animation -->
+  <style>
+    @keyframes fade-in {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fade-in 0.3s ease-out forwards;
+    }
+  </style>
+</body>
+</html>

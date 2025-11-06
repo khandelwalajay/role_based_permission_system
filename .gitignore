@@ -1,0 +1,47 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.log
+
+# Virtual environment
+venv/
+.env/
+.env.bak
+
+# SQLite database
+db.sqlite3
+
+# Django static and media files
+staticfiles/
+media/
+
+# IDE files
+.vscode/
+.idea/
+
+# System files
+.DS_Store
+Thumbs.db
+
+# PyCharm / VS Code
+*.code-workspace
+*.sublime-project
+*.sublime-workspace
+
+# Node Modules (if using React or frontend)
+node_modules/
+
+# Migration backups
+*/migrations/__pycache__/
+*/migrations/*.pyc
+
+# JWT / Credentials tokens
+*.json
+*.pem
+
+# Temporary files
+*.bak
+*.tmp
+
